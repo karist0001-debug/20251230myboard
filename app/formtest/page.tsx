@@ -37,13 +37,15 @@ const formSchema = z.object({
   }),
   // 날짜 필드 (Date 객체 필수)
   dob: z.date({
-    required_error: "생년월일을 선택해주세요.",
+    message: "생년월일을 선택해주세요.",
   }),
 });
 
+type FormValues = z.infer<typeof formSchema>; // 폼 데이터 타입 추론
+
 export default function ProfileForm() {
   // 폼 정의 (useForm 훅 사용)
-  const form = useForm({
+  const form = useForm<FormValues>({
     resolver: zodResolver(formSchema),
     defaultValues: {
       username: "",
@@ -52,7 +54,7 @@ export default function ProfileForm() {
   });
 
   // 제출 핸들러 함수
-  function onSubmit(values) {
+  function onSubmit(values: FormValues) {
     // 여기에 실제 데이터 전송 로직 작성 (예: API 호출)
     console.log(values);
     alert(JSON.stringify(values, null, 2));
